@@ -66,7 +66,7 @@
 
 Simpro (simPRO) is field service management and project/business management software for the trades - electrical, plumbing, HVAC, security, fire, and other contractors. It covers the full workflow of estimating, quoting, job management, scheduling and dispatch, asset maintenance, inventory and catalog, purchasing, timesheets, and invoicing. The Simpro REST API v1.0 exposes these resources over HTTPS, but it is not a shared public API - each API runs on the customer's own Simpro Premium build (host https://your-build.simprosuite.com) and is authenticated with OAuth2 credentials provisioned by that build's administrator. Resources are nested under a company at /api/v1.0/companies/{companyID}/... where companyID is 0 on single-company builds.
 
-**Areas:** Field Service · Trade · Job Management · Project Management · Scheduling · Inventory · Estimating · Workforce · Software-as-a-Service · Contractors
+**Areas:** Field Service Management · Trade · Job Management · Project Management · Scheduling · Inventory · Estimating · Workforce · Software-as-a-Service · Contractors
 
 ## Simpro on APIs.io
 
@@ -96,6 +96,36 @@ Which operations an agent can call, which act, and which need a human in the loo
 
 - [Simpro Agentic Access](https://apis.io/agentic-access/simpro/simpro-agentic-access/)
 
+#### JSON Schema (19)
+
+The data models the API reads and writes.
+
+- [CompanyListItem](https://apis.io/schemas/simpro/simpro-company-list-item/)
+- [CostCenterInput](https://apis.io/schemas/simpro/simpro-cost-center-input/)
+- [CostCenterListItem](https://apis.io/schemas/simpro/simpro-cost-center-list-item/)
+- [CustomerInput](https://apis.io/schemas/simpro/simpro-customer-input/)
+- [CustomerListItem](https://apis.io/schemas/simpro/simpro-customer-list-item/)
+- [InvoiceInput](https://apis.io/schemas/simpro/simpro-invoice-input/)
+- [InvoiceListItem](https://apis.io/schemas/simpro/simpro-invoice-list-item/)
+- [JobInput](https://apis.io/schemas/simpro/simpro-job-input/)
+- [JobListItem](https://apis.io/schemas/simpro/simpro-job-list-item/)
+- [QuoteInput](https://apis.io/schemas/simpro/simpro-quote-input/)
+- [QuoteListItem](https://apis.io/schemas/simpro/simpro-quote-list-item/)
+- [ScheduleListItem](https://apis.io/schemas/simpro/simpro-schedule-list-item/)
+- [SiteInput](https://apis.io/schemas/simpro/simpro-site-input/)
+- [SiteListItem](https://apis.io/schemas/simpro/simpro-site-list-item/)
+- [StockListItem](https://apis.io/schemas/simpro/simpro-stock-list-item/)
+- [VendorOrderInput](https://apis.io/schemas/simpro/simpro-vendor-order-input/)
+- [VendorOrderListItem](https://apis.io/schemas/simpro/simpro-vendor-order-list-item/)
+- [WebhookInput](https://apis.io/schemas/simpro/simpro-webhook-input/)
+- [WebhookListItem](https://apis.io/schemas/simpro/simpro-webhook-list-item/)
+
+#### JSON-LD (1)
+
+Linked-data contexts for the provider's vocabulary.
+
+- [Simpro Context](https://apis.io/jsonld/simpro/simpro-context/)
+
 #### Collections (12)
 
 Postman and Open Collection request collections.
@@ -113,12 +143,24 @@ Postman and Open Collection request collections.
 - [Simpro REST Companies Vendor Orders API](https://apis.io/collections/simpro/open-simpro-vendor-orders-api/)
 - [Simpro REST Companies Webhooks API](https://apis.io/collections/simpro/open-simpro-webhooks-api/)
 
+#### Governance rules (1)
+
+Spectral rulesets for the provider's contracts.
+
+- [Simpro API Rules](https://apis.io/rules/simpro/simpro-rules/)
+
 #### Security (2)
 
 Authentication, trust centre, and vulnerability disclosure.
 
 - [Simpro Authentication](https://apis.io/security/simpro/simpro-authentication/)
 - [Simpro Domain Security](https://apis.io/security/simpro/simpro-domain-security/)
+
+#### OAuth scopes (1)
+
+The permissions the API asks for.
+
+- [Simpro Scopes](https://apis.io/scopes/simpro/simpro-scopes/)
 
 #### Plans and pricing (1)
 
@@ -144,22 +186,27 @@ Links to the company's own pages. This repository publishes no copy of their spe
 
 - [Website](https://www.simprogroup.com/)
 - [Documentation](https://developer.simprogroup.com/)
+- [Getting started](https://developer.simprogroup.com/apidoc/?page=57be307ee1bd93b729fdc4c13f15e201)
+- [Pricing](https://www.simprogroup.com/pricing)
 - [Blog](https://www.simprogroup.com/blog)
+- [Security](https://www.simprogroup.com/industries/security)
+- [Terms of service](https://www.simprogroup.com/legal/terms-and-conditions)
+- [Status](https://status.simprogroup.com/)
 
 ## API Evangelist rating
 
-**Kin Score 15.0** — emerging · rubric 0.24.0 · scored 2026-10-17
+**Kin Score 16.4** — emerging · rubric 0.30.0 · scored 2026-12-05
 
 | Facet | Score |
 |---|---|
-| Discoverability | 66.1 |
-| Contract quality | 12.1 |
-| Contract governance | 0.0 |
-| Operational transparency | 5.3 |
+| Discoverability | 73.2 |
+| Contract quality | 13.2 |
+| Contract governance | 13.6 |
+| Operational transparency | 4.8 |
 | Developer ergonomics | 21.4 |
-| Access clarity | 7.9 |
+| Access clarity | 6.4 |
 
-**Agent readiness 22.9** — agent-aware
+**Agent readiness 30.3** — agent-ready
 
 | Agent-readiness dimension | Result |
 |---|---|
@@ -169,7 +216,7 @@ Links to the company's own pages. This repository publishes no copy of their spe
 | MCP Server | — |
 | Auth Clarity | negotiable (partial credit) |
 | Idempotency | — |
-| Error Semantics | — |
+| Error Semantics | verified |
 | OpenAPI Examples | — |
 | Rate Limit Signal | derived (partial credit) |
 | Event Surface Described | — |
@@ -182,8 +229,15 @@ Links to the company's own pages. This repository publishes no copy of their spe
 | Protected Resource Metadata | — |
 | Dynamic Client Registration | — |
 | Agentic Commerce | — |
+| Pagination Ratio | partial |
+| Operation Distinctiveness | distinct |
+| MCP Tool Quality | na |
+| Onboarding Descriptor | — |
+| Dns Aid Index | na |
+| Markdown Negotiation | na |
+| Unattended Agent Grants | na |
 
-**Regulatory alignment 11.8** — Horizontal (data, software, accessibility, platform)
+**Regulatory alignment 5.9** — Horizontal (data, software, accessibility, platform)
 
 The rubric is published at [github.com/api-evangelist/kin-score](https://github.com/api-evangelist/kin-score). The per-check breakdown behind these numbers — which checks were earned, partial or missed — along with score history and how this provider compares to its peers, is available at [apis.io/providers/simpro/](https://apis.io/providers/simpro/).
 
